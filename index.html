@@ -41,6 +41,8 @@ h1 span{font-size:.55em;vertical-align:.25em;opacity:.7;margin:0 .6em;font-style
 .tile{position:absolute;left:0;top:0;width:var(--cell);height:var(--cell);z-index:2;cursor:pointer;touch-action:none;
   transform:translate(calc(var(--cell)*var(--x)),calc(var(--cell)*var(--y)))}
 .board.ready .tile{transition:transform .2s ease, opacity .9s ease var(--d,0s)}
+.pic::after{content:'';position:absolute;inset:0;background:rgba(238,95,140,.26);opacity:0;transition:opacity .35s}
+.home .pic::after{opacity:1}
 .tile svg{position:relative;width:100%;height:100%;display:block;overflow:visible}
 .fc{fill:none;stroke:rgba(60,40,30,.28);stroke-width:1.5}
 .pic{position:absolute;inset:0;clip-path:inset(3% round 10px);background-image:var(--img);
@@ -242,6 +244,7 @@ function render() {
     t.el.style.setProperty('--x', t.x);
     t.el.style.setProperty('--y', t.y);
     t.el.classList.toggle('lit', lit.has(t) && t.kind === 'path');
+    t.el.classList.toggle('home', t.x === t.hx && t.y === t.hy);
   }
   mvEl.textContent = moves + ' 手';
 }
